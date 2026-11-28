@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#173f35">
+  <title>Cooks — Find your next favourite table</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="announcement">A good meal is always worth making time for.</div>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Cooks home"><span class="brand-mark">c.</span><span>cooks<span class="brand-dot">.</span></span></a>
+    <nav class="main-nav">
+      <a href="#explore">Explore</a><a href="#how">How it works</a><a href="#my-bookings">My bookings</a>
+    </nav>
+    <div class="header-actions">
+      <label class="city-control"><span>⌖</span><select id="citySelect" aria-label="Choose city"></select></label>
+      <button class="icon-button" id="cartButton" aria-label="Open cart">Bag <span id="cartCount" class="count">0</span></button>
+      <button class="profile-button" id="authButton">Sign in</button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">GOOD FOOD. GOOD MOOD.</p>
+        <h1>Your next<br><em>favourite</em> table<br>is waiting.</h1>
+        <p class="hero-description">Discover lovely places to eat, explore menus and make a little time for something delicious.</p>
+        <a class="button button-light" href="#explore">Find a restaurant <span>↗</span></a>
+        <div class="hero-note"><span class="note-stars">★★★★★</span> A little inspiration for your next meal</div>
+      </div>
+      <div class="hero-art">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=85" alt="Beautifully arranged restaurant dining table">
+        <div class="floating-card"><span class="floating-icon">✦</span><div><strong>Made for food lovers</strong><small>Find a place you'll love</small></div></div>
+      </div>
+    </section>
+
+    <section class="search-section" id="explore">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE GOOD STUFF</p><h2>Find your kind of place.</h2></div>
+        <p class="muted">A table for every craving, mood and moment.</p>
+      </div>
+      <div class="search-bar">
+        <span class="search-symbol">⌕</span><input id="searchInput" type="search" placeholder="Search restaurants, cuisines or dishes..." aria-label="Search restaurants">
+        <select id="cuisineFilter" aria-label="Filter by cuisine"><option value="">All cuisines</option></select>
+        <select id="priceFilter" aria-label="Filter by price"><option value="">Any price</option><option value="1">₹ · Budget</option><option value="2">₹₹ · Moderate</option><option value="3">₹₹₹ · Premium</option></select>
+        <select id="sortFilter" aria-label="Sort restaurants"><option value="featured">Featured</option><option value="rating">Top rated</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select>
+      </div>
+      <div class="filter-row"><div id="quickCuisines" class="chips"></div><label class="veg-toggle"><input type="checkbox" id="vegFilter"> Vegetarian options</label></div>
+      <div class="results-meta"><span id="resultsCount">Restaurants to explore</span><span id="cityLabel"></span></div>
+      <div class="restaurant-grid" id="restaurantGrid"></div>
+      <div class="empty-state hidden" id="emptyState"><span>♡</span><h3>No tables found just yet</h3><p>Try another search or choose a different city.</p><button class="button button-dark" id="clearFilters">Clear filters</button></div>
+    </section>
+
+    <section class="cuisine-strip">
+      <div><p class="eyebrow">FOLLOW YOUR CRAVING</p><h2>What sounds good?</h2></div>
+      <div class="cuisine-list">
+        <button class="cuisine-tile" data-cuisine="Italian"><span>🍝</span><b>Italian</b></button>
+        <button class="cuisine-tile" data-cuisine="Indian"><span>🍛</span><b>Indian</b></button>
+        <button class="cuisine-tile" data-cuisine="Japanese"><span>🍣</span><b>Japanese</b></button>
+        <button class="cuisine-tile" data-cuisine="Cafe"><span>🥐</span><b>Cafe</b></button>
+        <button class="cuisine-tile" data-cuisine="Asian"><span>🥢</span><b>Asian</b></button>
+      </div>
+    </section>
+
+    <section class="how-section" id="how">
+      <div class="how-intro"><p class="eyebrow">EASY AS ONE, TWO, THREE</p><h2>Make room<br>for good food.</h2><p class="muted">The little details are taken care of. You just bring your appetite.</p></div>
+      <div class="steps">
+        <article><span>01</span><div class="step-icon">⌕</div><h3>Find your place</h3><p>Browse restaurants and discover menus that make you hungry.</p></article>
+        <article><span>02</span><div class="step-icon">♡</div><h3>Make it yours</h3><p>Choose your favourite dishes or reserve a table for your people.</p></article>
+        <article><span>03</span><div class="step-icon">✦</div><h3>Enjoy the moment</h3><p>Keep your plans and orders together, all in one easy place.</p></article>
+      </div>
+    </section>
+
+    <section class="bookings-section" id="my-bookings">
+      <div class="section-heading"><div><p class="eyebrow">YOUR PLANS</p><h2>Coming up delicious.</h2></div><p class="muted">Your demo reservations and orders live here.</p></div>
+      <div id="bookingList" class="booking-list"><div class="empty-inline">Sign in to see your saved plans, or make a reservation to get started.</div></div>
+    </section>
+  </main>
+
+  <footer><a class="brand brand-footer" href="#"><span class="brand-mark">c.</span><span>cooks<span class="brand-dot">.</span></span></a><p>Good food brings us together.</p><small>© 2026 Cooks. A student demo project — sample listings and reservations are not connected to real restaurants.</small></footer>
+
+  <div class="overlay hidden" id="modalOverlay">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+      <div id="modalContent"></div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
